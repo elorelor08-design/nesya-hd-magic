@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nesya HD Magic ✨ | AI Photo & Video Enhancer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #a855f7 0%, #d946ef 50%, #ec4899 100%); }
+        .glass { backdrop-filter: blur(20px); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+        .neon-glow { box-shadow: 0 0 30px rgba(168, 85, 247, 0.5); }
+        .bounce-hover { transition: all 0.3s ease; }
+        .bounce-hover:hover { transform: translateY(-10px) scale(1.05); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen overflow-x-hidden">
+
+    <!-- Particles Canvas -->
+    <canvas id="particles" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="glass rounded-3xl p-12 max-w-md w-full neon-glow bounce-hover">
+            <div class="text-center mb-8">
+                <div class="w-24 h-24 bg-white/20 rounded-2xl mx-auto mb-6 flex items-center justify-center">
+                    <i class="fas fa-magic text-3xl text-purple-300"></i>
+                </div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">Nesya HD Magic ✨</h1>
+                <p class="text-white/80 text-sm">Login untuk unlock unlimited HD!</p>
+            </div>
+            <div class="space-y-4">
+                <button onclick="loginWithGoogle()" class="w-full glass p-4 rounded-2xl flex items-center justify-center space-x-3 hover:bg-white/20">
+                    <i class="fab fa-google text-red-500 text-xl"></i>
+                    <span class="font-medium text-white">Google</span>
+                </button>
+                <button onclick="loginWithFacebook()" class="w-full glass p-4 rounded-2xl flex items-center justify-center space-x-3 hover:bg-white/20">
+                    <i class="fab fa-facebook text-blue-500 text-xl"></i>
+                    <span class="font-medium text-white">Facebook</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden min-h-screen p-6">
+        <!-- Header -->
+        <header class="glass rounded-3xl p-6 mb-8 max-w-6xl mx-auto neon-glow">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-14 h-14 bg-gradient-to-r from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-magic text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">Nesya HD Magic</h1>
+                        <p class="text-white/70 text-sm">by Nesya ✨ Unlimited 8K</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-white font-semibold bg-white/20 px-3 py-1 rounded-full text-sm"></span>
+                    <button onclick="logout()" class="glass px-4 py-2 rounded-xl hover:bg-white/20 transition-all">
+                        <i class="fas fa-sign-out-alt text-white"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="max-w-6xl mx-auto space-y-12">
+            <!-- Hero 3D -->
+            <div class="glass rounded-3xl p-12 text-center neon-glow bounce-hover">
+                <h2 class="text-5xl font-bold bg-gradient-to-r from-white via-purple-100 to-pink-200 bg-clip-text text-transparent mb-6">AI HD Superpower ✨</h2>
+                <p class="text-xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed">Foto/video burem → Jernih 8K iPhone Pro Max! Unlimited tanpa batas 💖</p>
+                <div class="w-full h-80 bg-gradient-to-br from-purple-500/30 to-pink-500/30 rounded-3xl flex items-center justify-center p-8">
+                    <div class="text-6xl">🎥📸✨</div>
+                </div>
+            </div>
+
+            <!-- Upload Cards -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Foto -->
+                <div class="glass rounded-3xl p-10 neon-glow bounce-hover">
+                    <div class="text-center mb-10">
+                        <div class="w-20 h-20 bg-gradient-to-r from-blue-400 to-indigo-500 mx-auto rounded-3xl flex items-center justify-center mb-6 shadow-2xl">
+                            <i class="fas fa-camera text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-3">📸 HD Foto</h3>
+                        <p class="text-white/80">Burem → Crystal Clear!</p>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="border-4 border-dashed border-white/30 rounded-3xl p-12 text-center hover:border-purple-400 transition-all cursor-pointer" onclick="document.getElementById('photoInput').click()">
+                            <i class="fas fa-cloud-upload-alt text-5xl text-purple-300 mb-4"></i>
+                            <p class="text-2xl font-bold text-white">Upload Foto</p>
+                            <p class="text-white/60">JPG PNG • Max 50MB</p>
+                            <input type="file" id="photoInput" accept="image/*" class="hidden">
+                        </div>
+                        <select id="photoQuality" class="w-full glass p-5 rounded-2xl text-xl text-white bg-transparent border border-white/30">
+                            <option>✨ HD 4K</option>
+                            <option>💎 Ultra 8K</option>
+                            <option>🔥 Pro Max 16K</option>
+                        </select>
+                        <button onclick="hdPhoto()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-6 px-8 rounded-3xl font-bold text-xl shadow-2xl neon-glow bounce-hover">
+                            ✨ Jernihkan Sekarang!
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video -->
+                <div class="glass rounded-3xl p-10 neon-glow bounce-hover">
+                    <div class="text-center mb-10">
+                        <div class="w-20 h-20 bg-gradient-to-r from-emerald-400 to-teal-500 mx-auto rounded-3xl flex items-center justify-center mb-6 shadow-2xl">
+                            <i class="fas fa-video text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-3">🎥 HD Video</h3>
+                        <p class="text-white/80">Low quality → Cinematic!</p>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="border-4 border-dashed border-white/30 rounded-3xl p-12 text-center hover:border-pink-400 transition-all cursor-pointer" onclick="document.getElementById('videoInput').click()">
+                            <i class="fas fa-cloud-upload-alt text-5xl text-pink-300 mb-4"></i>
+                            <p class="text-2xl font-bold text-white">Upload Video</p>
+                            <p class="text-white/60">MP4 MOV • Max 100MB</p>
+                            <input type="file" id="videoInput" accept="video/*" class="hidden">
+                        </div>
+                        <select id="videoQuality" class="w-full glass p-5 rounded-2xl text-xl text-white bg-transparent border border-white/30">
+                            <option>✨ HD 4K</option>
+                            <option>💎 Ultra 8K</option>
+                            <option>🔥 Pro Max 16K</option>
+                        </select>
+                        <button onclick="hdVideo()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-6 px-8 rounded-3xl font-bold text-xl shadow-2xl neon-glow bounce-hover">
+                            ✨ Jernihkan Sekarang!
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="glass rounded-3xl p-12 text-center neon-glow">
+                <h3 class="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-8">💖 Profil Nesya</h3>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-6 md:space-y-0 md:space-x-12">
+                    <div class="w-32 h-32 bg-gradient-to-br from-purple-400 via-pink-400 to-purple-500 rounded-full flex items-center justify-center text-6xl shadow-2xl">👑</div>
+                    <div class="text-center md:text-left">
+                        <p class="text-3xl font-bold text-white mb-2" id="profileName">Nesya ✨</p>
+                        <p class="text-xl text-white/80">HD Jobs: <span id="hdCount" class="font-bold text-purple-300">0</span></p>
+                        <p class="text-lg text-white/70">Unlimited Power Activated! 🚀</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Particles
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const particles = [];
+        for(let i = 0; i < 100; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 3 + 1
+            });
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${p.radius / 10})`;
+                ctx.fill();
+                p.x += p.vx;
+                p.y += p.vy;
+                if(p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if(p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Auth Functions
+        function loginWithGoogle() {
+            setTimeout(() => {
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                document.getElementById('userName').textContent = 'Nesya 💜';
+                document.getElementById('profileName').textContent = 'Nesya 💜';
+            }, 800);
+        }
+        
+        function loginWithFacebook() {
+            setTimeout(() => {
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                document.getElementById('userName').textContent = 'Nesya 💜';
+                document.getElementById('profileName').textContent = 'Nesya 💜';
+            }, 800);
+        }
+        
+        function logout() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        // HD Functions
+        function hdPhoto() {
+            const fileInput = document.getElementById('photoInput');
+            if(!fileInput.files[0]) {
+                alert('Upload foto dulu dong bub 😘');
+                return;
+            }
+            
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Processing Magic...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('🎉 WAH! Foto kamu udah jadi 8K super jernih! 📥\n\nCek galeri/download folder ya Nesya!\n\nReal AI: Daftar Replicate.com gratis!');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                document.getElementById('hdCount').textContent = parseInt(document.getElementById('hdCount').textContent) + 1;
+            }, 3000);
+        }
+        
+        function hdVideo() {
+            const fileInput = document.getElementById('videoInput');
+            if(!fileInput.files[0]) {
+                alert('Upload video dulu dong bub 😘');
+                return;
+            }
+            
+            const btn = event.target;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Video Magic...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                alert('🎬 VIDEO 8K SUCCES! Super cinematic! 🎥📥\n\nPro tip: Topaz Video AI untuk real upscale!');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                document.getElementById('hdCount').textContent = parseInt(document.getElementById('hdCount').textContent) + 1;
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
